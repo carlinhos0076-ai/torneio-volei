@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domingo Alegre - Torneio de Vôlei Misto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+        body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        .bg-church-blue { background-color: #1e3a8a; }
+        .text-church-blue { color: #1e3a8a; }
+        .bg-church-yellow { background-color: #facc15; }
+        .hero-section {
+            background: linear-gradient(rgba(30, 58, 138, 0.7), rgba(30, 58, 138, 0.7)), 
+                        url('https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover; background-position: center;
+        }
+        .volleyball-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231e3a8a' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6zM36 4V0h-2v4h-4v2h4v4h2V6h4V4h-4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-800">
+
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-volleyball-ball text-church-blue text-2xl animate-bounce"></i>
+                <span class="font-black text-xl text-church-blue tracking-tighter uppercase">DOMINGO ALEGRE</span>
+            </div>
+            <a href="#inscricao" class="bg-church-yellow hover:bg-yellow-500 text-blue-900 font-bold py-2 px-6 rounded-full transition shadow-md">INSCREVER TIME</a>
+        </div>
+    </nav>
+
+    <section class="hero-section h-screen flex items-center justify-center text-center text-white relative">
+        <div class="container mx-auto px-6 z-10" data-aos="fade-up">
+            <h2 class="text-church-yellow font-bold tracking-[0.3em] mb-4 uppercase">Comunidade São Mateus</h2>
+            <h1 class="text-5xl md:text-8xl font-black mb-6 leading-tight">VÔLEI <span class="text-church-yellow italic">MISTO</span></h1>
+            <p class="text-xl md:text-2xl mb-10 font-light italic opacity-90 tracking-wide">“Esporte • Fé • União • Diversão”</p>
+            <a href="#inscricao" class="bg-church-yellow text-blue-900 text-lg font-black py-4 px-12 rounded-2xl hover:scale-105 transition shadow-xl">INSCREVER AGORA</a>
+        </div>
+    </section>
+
+    <section class="bg-white py-12 volleyball-pattern">
+        <div class="container mx-auto px-6 flex flex-wrap justify-around gap-8 text-center">
+            <div data-aos="zoom-in">
+                <p class="text-4xl font-black text-church-blue" id="vagas-count">25</p>
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Vagas Restantes</p>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="100">
+                <p class="text-4xl font-black text-church-blue">Arena</p>
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Gol 1000</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="inscricao" class="py-24 bg-church-blue text-white volleyball-pattern">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="flex flex-col lg:flex-row gap-12">
+                
+                <div class="lg:w-2/3 bg-white p-8 md:p-12 rounded-[3rem] text-slate-800 shadow-2xl" data-aos="fade-right">
+                    <h2 class="text-3xl font-black mb-6 text-church-blue italic uppercase">Ficha de Inscrição</h2>
+                    
+                    <div data-fs-success class="hidden bg-green-100 text-green-800 p-4 rounded-xl mb-6 font-bold text-center border-2 border-green-200 italic">
+                        Inscrição enviada! Agora envie o comprovante no WhatsApp.
+                    </div>
+                    <div data-fs-error class="hidden bg-red-100 text-red-800 p-4 rounded-xl mb-6 font-bold text-center border-2 border-red-200">
+                        Ocorreu um erro. Verifique os campos e tente novamente.
+                    </div>
+
+                    <form id="torneio-form" class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" name="Comunidade" placeholder="Nome da Comunidade" required data-fs-field class="w-full bg-gray-50 border-2 border-gray-100 rounded-xl p-3 focus:border-church-blue outline-none">
+                            <input type="text" name="Time" placeholder="Nome do Time" required data-fs-field class="w-full bg-gray-50 border-2 border-gray-100 rounded-xl p-3 focus:border-church-blue outline-none">
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" name="Responsavel" placeholder="Responsável (Capitão)" required data-fs-field class="w-full bg-gray-50 border-2 border-gray-100 rounded-xl p-3 focus:border-church-blue outline-none">
+                            <input type="text" name="Contato" placeholder="WhatsApp" required data-fs-field class="w-full bg-gray-50 border-2 border-gray-100 rounded-xl p-3 focus:border-church-blue outline-none">
+                        </div>
+                        <div class="bg-blue-50 p-6 rounded-2xl border-2 border-blue-100 space-y-3">
+                            <p class="text-xs font-black text-church-blue uppercase mb-2">Escalação (4 Titulares + 1 Reserva)</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <input type="text" name="Jogador1" placeholder="Jogador 1" required data-fs-field class="p-2 rounded-lg border border-blue-100 outline-none text-sm">
+                                <input type="text" name="Jogador2" placeholder="Jogador 2" required data-fs-field class="p-2 rounded-lg border border-blue-100 outline-none text-sm">
+                                <input type="text" name="Jogador3" placeholder="Jogador 3" required data-fs-field class="p-2 rounded-lg border border-blue-100 outline-none text-sm">
+                                <input type="text" name="JogadoraObrigatoria" placeholder="Menina (Obrigatória)" required data-fs-field class="p-2 rounded-lg border-2 border-church-yellow bg-yellow-50 outline-none text-sm font-bold">
+                                <input type="text" name="Reserva" placeholder="Reserva (Opcional)" data-fs-field class="col-span-2 p-2 rounded-lg border border-blue-100 outline-none text-sm">
+                            </div>
+                        </div>
+                        <button type="submit" data-fs-submit-btn class="w-full bg-church-blue text-white font-black py-4 rounded-2xl hover:bg-blue-800 transition shadow-lg text-lg disabled:opacity-50">
+                            FINALIZAR INSCRIÇÃO - R$15
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:w-1/3 flex flex-col gap-6" data-aos="fade-left">
+                    <div class="bg-white/10 backdrop-blur-xl rounded-[3rem] p-8 border border-white/20 text-center">
+                        <h3 class="text-xl font-black text-church-yellow mb-6 uppercase italic">Pagamento Pix</h3>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=00020126360014BR.GOV.BCB.PIX0114+5593992373543520400005303986540515.005802BR5925Pedro Henrique Andrade Si6009SAO PAULO62140510v9Oa5j54Gb6304D2D6" class="mx-auto rounded-2xl mb-6 bg-white p-2">
+                        <button onclick="copyPix()" class="w-full bg-white/10 hover:bg-white/20 text-white font-bold py-3 rounded-xl transition border border-white/20 text-xs">COPIAR CHAVE PIX</button>
+                    </div>
+                    <a href="https://wa.me/5593992373543?text=Olá! Segue comprovante do time..." target="_blank" class="bg-green-500 hover:bg-green-600 p-6 rounded-[2rem] flex flex-col items-center gap-2 shadow-xl transition transform hover:scale-105">
+                        <i class="fab fa-whatsapp text-3xl"></i>
+                        <span class="font-black text-sm uppercase">Enviar Comprovante</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-black text-center text-church-blue mb-12 italic uppercase">Times Inscritos</h2>
+            <div class="bg-gray-50 rounded-[2.5rem] overflow-hidden border border-gray-100 shadow-inner">
+                <table class="w-full text-left">
+                    <thead class="bg-church-blue text-white">
+                        <tr>
+                            <th class="p-5 font-bold uppercase text-xs tracking-widest">Time</th>
+                            <th class="p-5 font-bold uppercase text-xs tracking-widest">Comunidade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="times-tbody" class="divide-y divide-gray-100">
+                        </tbody>
+                </table>
+                <div id="no-times" class="p-10 text-center text-gray-400 italic">Aguardando primeiras inscrições...</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-church-blue text-white py-12 text-center border-t-8 border-church-yellow">
+        <p class="font-black text-xl mb-2">JUMIC & COROINHAS</p>
+        <p class="text-church-yellow italic opacity-80 text-sm">“Esporte • Fé • União • Diversão”</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        const MAX_VAGAS = 25;
+        let inscritos = JSON.parse(localStorage.getItem('torneio_volei_v2')) || [];
+
+        function renderTimes() {
+            const tbody = document.getElementById('times-tbody');
+            const empty = document.getElementById('no-times');
+            const count = document.getElementById('vagas-count');
+            count.innerText = MAX_VAGAS - inscritos.length;
+
+            if (inscritos.length > 0) {
+                empty.style.display = 'none';
+                tbody.innerHTML = inscritos.map(t => `
+                    <tr class="hover:bg-blue-50 transition">
+                        <td class="p-5 font-bold text-church-blue">${t.time}</td>
+                        <td class="p-5 text-gray-500 text-sm">${t.comunidade}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Integração Formspree AJAX
+        window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+        formspree('initForm', { 
+            formElement: '#torneio-form', 
+            formId: 'xkokaedo',
+            onSuccess: function() {
+                const formData = new FormData(document.getElementById('torneio-form'));
+                const novoTime = { time: formData.get('Time'), comunidade: formData.get('Comunidade') };
+                inscritos.push(novoTime);
+                localStorage.setItem('torneio_volei_v2', JSON.stringify(inscritos));
+                renderTimes();
+                alert('Inscrição enviada com sucesso! Não esqueça do comprovante.');
+                window.open(`https://wa.me/5593992373543?text=Comprovante do time ${novoTime.time}`, '_blank');
+                document.getElementById('torneio-form').reset();
+            }
+        });
+
+        function copyPix() {
+            const code = "00020126360014BR.GOV.BCB.PIX0114+5593992373543520400005303986540515.005802BR5925Pedro Henrique Andrade Si6009SAO PAULO62140510v9Oa5j54Gb6304D2D6";
+            navigator.clipboard.writeText(code);
+            alert("Código Pix copiado!");
+        }
+
+        renderTimes();
+    </script>
+</body>
+</html>
